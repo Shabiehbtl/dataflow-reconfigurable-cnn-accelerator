@@ -1,29 +1,65 @@
 # Dataflow-Reconfigurable CNN Accelerator
 
-Hardware reproduction and evaluation of the intermediate dataflow-reconfigurable CNN accelerator proposed by Kalay & Ozturk (*IEEE Micro*, 2026) and Alperen Kalay (*MS Thesis*, Bilkent University, 2024).
+Hardware reproduction and evaluation of the intermediate dataflow-reconfigurable CNN accelerator proposed by Kalay and Ozturk.
+
+
+## References
+
+1. A. Kalay and O. Ozturk, *Dataflow-Reconfigurable CNN Accelerator Design*, IEEE Micro, 2026.
+2. A. Kalay, *Reconfigurable CNN Accelerator Design Using Dataflow Analysis*, M.S. Thesis, Bilkent University, 2024.
 
 ## Team Members
-* **Shabieh Batool**
-* **Ayesha Ahmed** 
-* **Sarab Rehman** 
 
-## Target Architecture Specifications
-* **Technology & Clock:** TSMC 40 nm CMOS @ 50 MHz (20 ns period)
-* **Precision:** 8-bit (`Int8`) inputs & weights; 32-bit partial sum / accumulator
-* **PE Array Geometry:** 18 arrays × (10 rows × 9 PEs) = 1,620 PEs
-* **Supported Kernels:** `3×3`, `5×5`, `7×7`, `9×9`, `11×11` (via Collector Units chaining 1 / 3 / 6 / 9 / 14 arrays)
-* **Dataflows & Variants:** `WS`, `IS`, `OS`, **`WS+IS` (proposed)**, `WS+OS`, `IS+OS`, `WS+IS+OS`
-* **On-Chip Memory:** 224 KB total SRAM (Input & Weight in Toeplitz form; Output in normal 2-D)
+- Shabieh Batool
+- Ayesha Ahmad
+- Sarab Rehman
+
+## Project Overview
+
+This project aims to reproduce and evaluate a reconfigurable CNN accelerator based on systolic arrays. It focuses on implementing and analyzing different dataflow strategies to study their impact on computational performance and hardware resource utilization.
+
+## Reference Architecture Specifications
+
+- **Technology:** TSMC 40 nm CMOS
+- **Operating Frequency:** 50 MHz
+- **Precision:** 8-bit INT8 inputs and weights; 32-bit partial sums
+- **PE Arrays:** 18 arrays, each containing 10 × 9 PEs
+- **Total PEs:** 1,620
+- **Supported Kernels:** 3×3, 5×5, 7×7, 9×9, 11×11
+- **Dataflow Configurations:** WS, IS, OS, WS→IS(proposed), WS→OS, IS→OS, WS→IS→OS
 
 ## Repository Structure
-* `docs/` – M1 deliverables, block diagram, recorded tool versions
-* `workloads/` – Convolutional layer parameters for AlexNet, VGG-16, LeNet, and ConvNeXt-T
-* `sw_reference/` – Python/NumPy bit-exact reference model, Toeplitz converter, and dataflow selector
-* `rtl/` – Synthesizable hardware description (SystemVerilog / Chisel)
-* `tb/` – Cycle-accurate RTL testbenches and simulation scripts
-* `synthesis/` – Cadence Genus scripts, timing constraints, and area/power reports
 
-## Pass / Acceptance Criteria
-1. Bit-exact output match against the NumPy CPU reference (`sw_reference/golden_conv.py`).
-2. Kernel-size PE utilization with 18 arrays: `100% / 92.6% / 90.7% / 100% / 74.7%` (`3×3` → `11×11`).
-3. Cycle count, core/chip area, and power within **±10%** of the reference targets.
+docs/ – Project documentation and architecture diagrams.
+rtl/ – Hardware design source files.
+testbench/ – Testbenches for RTL verification.
+sim/ – Simulation scripts and configurations.
+constraints/ – Timing and FPGA constraints.
+scripts/ – Utility and automation scripts.
+reports/ – Synthesis and implementation reports.
+results/ – Simulation and evaluation results.
+references/ – Research papers and related references.
+
+## Implementation & Evaluation
+
+- Study and analyze the reference architecture.
+- Develop software reference models.
+- Implement the accelerator architecture and dataflow configurations.
+- Verify functionality through RTL simulation.
+- Evaluate execution cycles, area, power, and timing.
+- Compare implementation results with the reference research.
+
+## Tools & Technologies
+
+- Chisel / SystemVerilog
+- Python and NumPy
+- RTL Simulation Tools
+- Cadence Genus
+- OpenRAM and SPICE
+- Git and GitHub
+
+## Project Status
+
+**Current Phase:** Research Analysis and Architecture Development.
+
+Implementation and evaluation results will be updated as the project progresses.
