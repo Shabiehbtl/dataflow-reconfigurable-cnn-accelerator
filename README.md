@@ -31,13 +31,21 @@ This project aims to reproduce and evaluate a reconfigurable CNN accelerator bas
 ## Repository Structure
 
 docs/ – Project documentation and architecture diagrams.
+
 rtl/ – Hardware design source files.
+
 testbench/ – Testbenches for RTL verification.
+
 sim/ – Simulation scripts and configurations.
+
 constraints/ – Timing and FPGA constraints.
+
 scripts/ – Utility and automation scripts.
+
 reports/ – Synthesis and implementation reports.
+
 results/ – Simulation and evaluation results.
+
 references/ – Research papers and related references.
 
 ## Implementation & Evaluation
